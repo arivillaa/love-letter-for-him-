@@ -299,17 +299,32 @@ input {
 </section>
 
 <!-- Visible mini YouTube player -->
-<div class="music" id="musicDock">
-  <div class="music-title">🎀 Our song 💗</div>
-  <iframe
-    id="musicPlayer"
-    title="Our song"
-    src="https://www.youtube.com/embed/J36z7AnhvOM?playsinline=1&controls=1&rel=0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
-</div>
+.music {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(255,240,245,.98);
+  border-top: 2px solid #f3c5d6;
+  padding: 10px;
+  box-shadow: 0 -3px 12px rgba(180,100,130,.12);
+}
+
+.music-title {
+  font-size: 14px;
+  margin-bottom: 7px;
+  color: #a94f76;
+}
+
+.music iframe {
+  width: 180px;
+  height: 102px;
+  max-width: 100%;
+  border: none;
+  border-radius: 10px;
+}
 
 <script>
 function showPage(pageId) {
