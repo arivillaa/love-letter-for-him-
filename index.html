@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter For You ♡</title>
+<style>
+body {
+  margin:0;
+  background:#fff7fa;
+  color:#765563;
+  font-family:Georgia,serif;
+  text-align:center;
+}
+section {
+  max-width:600px;
+  margin:35px auto;
+  padding:30px 20px;
+  background:white;
+  border:1px solid #f2dce5;
+  border-radius:22px;
+  box-shadow:0 5px 25px #e9cbd733;
+}
+h1 {color:#bd8299;font-weight:normal}
+p {line-height:1.8}
+button {
+  background:#d9a4b7;
+  color:white;
+  border:0;
+  padding:13px 22px;
+  border-radius:25px;
+  margin:7px;
+  cursor:pointer;
+  font-size:15px;
+}
+input {
+  padding:12px;
+  border:1px solid #e8cbd6;
+  border-radius:12px;
+  margin:10px;
+}
+.hidden {display:none}
+.envelope {font-size:90px}
+.answers {display:flex;flex-wrap:wrap;justify-content:center}
+.photos {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.photos img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+}
+.letter {
+  text-align:left;
+  line-height:2;
+  background:#fff8fa;
+  padding:20px;
+  border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<section id="home">
+  <p>♡ A LITTLE SOMETHING FOR YOU ♡</p>
+  <div class="envelope">💌</div>
+  <h1>You have a letter waiting...</h1>
+  <p>Someone made something special just for you.</p>
+  <button onclick="show('password')">Open your envelope ♡</button>
+</section>
+
+<section id="password" class="hidden">
+  <h1>A little secret first...</h1>
+  <p>Enter our secret code to continue.</p>
+  <input id="code" type="password" placeholder="Enter secret code">
+  <p id="error"></p>
+  <button onclick="unlock()">Unlock ♡</button>
+</section>
+
+<section id="quiz" class="hidden">
+  <p>♡ BEFORE YOUR LETTER ♡</p>
+  <h1>A few questions...</h1>
+  <h3 id="question"></h3>
+  <div class="answers" id="answers"></div>
+  <p id="progress"></p>
+</section>
+
+<section id="pictures" class="hidden">
+  <h1>Our little memories ♡</h1>
+  <p>Some of my favorite moments are the ones I've shared with you.</p>
+  <div class="photos">
+    <img src="photo1.jpg" alt="Our first picture">
+    <img src="photo2.jpg" alt="A favorite memory">
+    <img src="photo3.jpg" alt="Us together">
+    <img src="photo4.jpg" alt="Another memory">
+  </div>
+  <p>Every picture has a memory I never want to forget.</p>
+  <button onclick="show('letter')">Read your letter 💌</button>
+</section>
+
+<section id="letter" class="hidden">
+  <p>♡ TO MY FAVORITE PERSON ♡</p>
+  <h1>To my papi...</h1>
+  <div class="letter">
+    I just want you to know how much I love and appreciate you. I'm so happy I get to have you in my life and make memories with you.
+
+    I love your smile, your laugh, your personality and all the little things you do. Even the simplest moments with you mean so much to me.
+
+    I know neither of us is perfect, but I want us to keep learning about each other, communicating and growing together. I want us to keep making memories and enjoying every little moment.
+
+    Thank you for making me happy and for being someone so special to me. I hope you never forget how much you mean to me.
+
+    I love you so much, papi. ♡
+  </div>
+  <button onclick="show('reasons')">Keep reading ♡</button>
+</section>
+
+<section id="reasons" class="hidden">
+  <h1>Reasons why I love you ♡</h1>
+  <div class="letter">
+    ♡ Your smile makes my day.
+
+    ♡ I love hearing your laugh.
+
+    ♡ I love your personality.
+
+    ♡ You make ordinary moments special.
+
+    ♡ I love the memories we make.
+
+    ♡ I love spending time with you.
+
+    ♡ I love all the little things that make you YOU.
+
+    ♡ I love that I get to call you mine.
+  </div>
+  <h1>And that's not even all of them...</h1>
+  <p>I could write a million reasons and still have more to say.</p>
+  <div class="envelope">💕</div>
+  <h1>I love you, papi.</h1>
+  <p>Forever grateful for our little story. ♡</p>
+  <button onclick="show('music')">One last surprise 🎶</button>
+</section>
+
+<section id="music" class="hidden">
+  <h1>A song for you ♡</h1>
+  <p>Letter Home — Childish Gambino</p>
+  <iframe
+    width="100%"
+    height="100"
+    src="https://www.youtube-nocookie.com/embed/N7PM9WflXtY"
+    title="Letter Home by Childish Gambino"
+    allow="encrypted-media; picture-in-picture"
+    style="border:0;border-radius:12px">
+  </iframe>
+  <p>Press play and enjoy your little surprise. ♡</p>
+</section>
+
+<script>
+function show(id) {
+  document.querySelectorAll("body > section")
+    .forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function unlock() {
+  if(document.getElementById("code").value === "5201314") {
+    show("quiz");
+    renderQuestion();
+  } else {
+    document.getElementById("error").textContent =
+      "Wrong code! Try again ♡";
+  }
+}
+
+const questions = [
+  {
+    q:"Who is the cuter one? 😂",
+    a:["You, obviously","Me, obviously","Both of us ♡"]
+  },
+  {
+    q:"Would you choose me again?",
+    a:["Always","Of course","Every single time"]
+  },
+  {
+    q:"Who is more annoying?",
+    a:["You 😂","Me 😂","We're equally annoying"]
+  },
+  {
+    q:"Do you know how much I love you?",
+    a:["Yes ♡","Not enough, tell me again","More than you know"]
+  }
+];
+
+let current = 0;
+
+function renderQuestion() {
+  document.getElementById("question").textContent =
+    questions[current].q;
+
+  document.getElementById("progress").textContent =
+    `Question ${current+1} of ${questions.length}`;
+
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+
+  questions[current].a.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.onclick = nextQuestion;
+    box.appendChild(button);
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if(current < questions.length) {
+    renderQuestion();
+  } else {
+    show("pictures");
+  }
+}
+</script>
+
+</body>
+</html>
