@@ -7,9 +7,7 @@
 <title>A Little Something for You 💗</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -22,15 +20,13 @@ body {
 .page {
   display: none;
   min-height: 100vh;
-  padding: 35px 20px 150px;
+  padding: 35px 20px 100px;
   justify-content: center;
   align-items: center;
   flex-direction: column;
 }
 
-.page.active {
-  display: flex;
-}
+.page.active { display: flex; }
 
 .content {
   width: 100%;
@@ -42,19 +38,9 @@ body {
   box-shadow: 0 8px 25px rgba(170,90,120,.12);
 }
 
-h1 {
-  color: #c66d91;
-  font-size: 28px;
-}
-
-h2 {
-  color: #c66d91;
-}
-
-p {
-  line-height: 1.7;
-  font-size: 16px;
-}
+h1 { color: #c66d91; font-size: 28px; }
+h2 { color: #c66d91; }
+p { line-height: 1.7; font-size: 16px; }
 
 button {
   border: none;
@@ -68,9 +54,7 @@ button {
   font-family: inherit;
 }
 
-button:hover {
-  background: #d88cab;
-}
+button:hover { background: #d88cab; }
 
 input {
   padding: 13px;
@@ -83,16 +67,8 @@ input {
   outline: none;
 }
 
-.decor {
-  font-size: 27px;
-  margin: 12px;
-}
-
-.small {
-  font-size: 13px;
-  color: #b77b92;
-}
-
+.decor { font-size: 27px; margin: 12px; }
+.small { font-size: 13px; color: #b77b92; }
 .photo {
   width: 100%;
   max-width: 330px;
@@ -102,19 +78,41 @@ input {
   transform: rotate(-2deg);
   margin: 15px auto;
 }
+.reason { min-height: 65px; font-size: 17px; padding: 12px; }
+.letter { text-align: left; line-height: 1.9; white-space: pre-line; }
 
-.reason {
-  min-height: 65px;
-  font-size: 17px;
-  padding: 12px;
+#basketball {
+  background: #101c32;
+  color: white;
+}
+#basketball .content {
+  background: #192a46;
+  border: 2px solid #e99a48;
+  color: white;
+}
+#basketball h1, #basketball h2 { color: #ffb45e; }
+#basketball button {
+  background: #e88c35;
+  color: #17233b;
+  font-weight: bold;
+}
+#basketball p { color: #f4e9dc; }
+#basketball .small { color: #f4c18e; }
+
+#letter .content { max-width: 520px; }
+
+/* Hidden YouTube player */
+#youtubePlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  bottom: 0;
+  left: 0;
 }
 
-.letter {
-  text-align: left;
-  line-height: 1.9;
-  white-space: pre-line;
-}
-
+/* Music button */
 .music {
   display: none;
   position: fixed;
@@ -129,52 +127,14 @@ input {
 }
 
 .music-title {
-  font-size: 14px;
-  margin-bottom: 7px;
+  font-size: 13px;
   color: #a94f76;
+  margin-bottom: 5px;
 }
 
-.music iframe {
-  width: 220px;
-  height: 124px;
-  max-width: 100%;
-  border: none;
-  border-radius: 10px;
-}
-
-/* Basketball page */
-#basketball {
-  background: #101c32;
-  color: white;
-}
-
-#basketball .content {
-  background: #192a46;
-  border: 2px solid #e99a48;
-  color: white;
-}
-
-#basketball h1,
-#basketball h2 {
-  color: #ffb45e;
-}
-
-#basketball button {
-  background: #e88c35;
-  color: #17233b;
-  font-weight: bold;
-}
-
-#basketball p {
-  color: #f4e9dc;
-}
-
-#basketball .small {
-  color: #f4c18e;
-}
-
-#letter .content {
-  max-width: 520px;
+.music button {
+  margin: 3px;
+  min-width: 110px;
 }
 
 @media (max-width: 420px) {
@@ -186,7 +146,6 @@ input {
 
 <body>
 
-<!-- INTRO -->
 <section class="page active" id="intro">
   <div class="content">
     <div class="decor">🎀 💌 🎀</div>
@@ -197,7 +156,6 @@ input {
   </div>
 </section>
 
-<!-- SECRET CODE -->
 <section class="page" id="code">
   <div class="content">
     <div class="decor">🔐 💗</div>
@@ -210,7 +168,6 @@ input {
   </div>
 </section>
 
-<!-- QUIZ -->
 <section class="page" id="quiz">
   <div class="content">
     <div class="decor">💗 🌷 💗</div>
@@ -222,7 +179,6 @@ input {
   </div>
 </section>
 
-<!-- LOVE AMOUNT -->
 <section class="page" id="love">
   <div class="content">
     <div class="decor">🎀 💕 🎀</div>
@@ -233,7 +189,6 @@ input {
   </div>
 </section>
 
-<!-- REASONS -->
 <section class="page" id="reasons">
   <div class="content">
     <div class="decor">🌸 💌 🌸</div>
@@ -245,7 +200,6 @@ input {
   </div>
 </section>
 
-<!-- WHY HE MATTERS -->
 <section class="page" id="matters">
   <div class="content">
     <div class="decor">🧸 💗</div>
@@ -261,7 +215,6 @@ input {
   </div>
 </section>
 
-<!-- BASKETBALL -->
 <section class="page" id="basketball">
   <div class="content">
     <div class="decor">🏀 ⭐ 🏀</div>
@@ -281,7 +234,6 @@ input {
   </div>
 </section>
 
-<!-- PHOTO -->
 <section class="page" id="photo">
   <div class="content">
     <div class="decor">📸 💗</div>
@@ -293,13 +245,12 @@ input {
   </div>
 </section>
 
-<!-- LETTER -->
 <section class="page" id="letter">
   <div class="content">
     <div class="decor">💌 🎀 💌</div>
     <h1>A letter for you</h1>
     <div class="letter">
-      **My dear Aidyn,**
+      <strong>My dear Aidyn,</strong>
 
       I just wanted to make something special for you because you mean a lot to me. I appreciate you more than you know, and I'm really glad I get to have you in my life.
 
@@ -309,35 +260,30 @@ input {
 
       Thank you for being you and for giving me so many reasons to be happy. I love you, and I hope this little website reminds you of that.
 
-      **Love,**
+      <strong>Love,</strong>
       Your girl 💗
     </div>
     <button onclick="showPage('song')">One last thing 🎶</button>
   </div>
 </section>
 
-<!-- MUSIC -->
 <section class="page" id="song">
   <div class="content">
     <div class="decor">🎧 💗 🎧</div>
     <h1>Our song</h1>
     <p>I wanted you to have a little song to go with everything.</p>
-    <p class="small">Press play below to listen.</p>
+    <p class="small">Use the music button at the bottom to play or pause.</p>
     <button onclick="showPage('intro')">Start again ♡</button>
   </div>
 </section>
 
-<!-- MUSIC PLAYER -->
+<!-- Hidden YouTube player -->
+<div id="youtubePlayer"></div>
+
+<!-- Music controls -->
 <div class="music" id="musicDock">
   <div class="music-title">🎀 Our song 💗</div>
-  <iframe
-    id="musicPlayer"
-    src="https://www.youtube.com/embed/J36z7AnhvOM?playsinline=1&controls=1&rel=0"
-    title="Our song"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+  <button id="playButton" onclick="toggleMusic()">▶ Play</button>
 </div>
 
 <script>
@@ -355,6 +301,9 @@ const reasons = [
 ];
 
 let reasonIndex = 0;
+let player;
+let playerReady = false;
+let musicPlaying = false;
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -363,8 +312,7 @@ function showPage(pageId) {
 
   document.getElementById(pageId).classList.add("active");
 
-  const music = document.getElementById("musicDock");
-  music.style.display =
+  document.getElementById("musicDock").style.display =
     ["intro", "code"].includes(pageId) ? "none" : "block";
 
   window.scrollTo(0, 0);
@@ -400,7 +348,56 @@ function nextReason() {
 
   reasonIndex = (reasonIndex + 1) % reasons.length;
 }
+
+/* Load YouTube's official player API */
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player("youtubePlayer", {
+    width: "1",
+    height: "1",
+    videoId: "J36z7AnhvOM",
+    playerVars: {
+      playsinline: 1,
+      controls: 0,
+      rel: 0
+    },
+    events: {
+      onReady: function() {
+        playerReady = true;
+      },
+      onStateChange: function(event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          musicPlaying = true;
+          document.getElementById("playButton").textContent = "⏸ Pause";
+        }
+
+        if (event.data === YT.PlayerState.PAUSED ||
+            event.data === YT.PlayerState.ENDED) {
+          musicPlaying = false;
+          document.getElementById("playButton").textContent = "▶ Play";
+        }
+      }
+    }
+  });
+}
+
+function toggleMusic() {
+  if (!playerReady) {
+    document.getElementById("playButton").textContent = "Loading...";
+    return;
+  }
+
+  if (musicPlaying) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+}
 </script>
 
 </body>
 </html>
+
