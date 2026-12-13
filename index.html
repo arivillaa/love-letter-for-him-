@@ -4,373 +4,472 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Aidyn ♡</title>
+<title>A Little Something For You 💗</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Georgia,serif;
-background:#fff0f5;
-color:#75475a;
-text-align:center;
+* {
+  box-sizing: border-box;
 }
 
-.page{
-display:none;
-min-height:100vh;
-padding:35px 20px 145px;
-align-items:center;
-justify-content:center;
-flex-direction:column;
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #70485a;
+  text-align: center;
 }
 
-.page.active{display:flex}
-
-h1{
-font-size:clamp(28px,7vw,42px);
-color:#bd7291;
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px 100px;
+  animation: fade 0.5s ease;
 }
 
-h2{color:#bd7291}
-
-p{
-font-size:18px;
-line-height:1.65;
-max-width:520px;
+.page.active {
+  display: block;
 }
 
-button{
-background:#d995b0;
-color:white;
-border:0;
-border-radius:25px;
-padding:13px 22px;
-font-size:16px;
-margin:8px;
-cursor:pointer;
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.card{
-background:#fffafd;
-border:2px solid #f1c7d8;
-border-radius:24px;
-padding:25px;
-max-width:520px;
-width:100%;
-box-shadow:0 5px 20px #d99ab533;
+h1 {
+  color: #c66d91;
+  font-size: 30px;
 }
 
-.small{font-size:14px;color:#a87589}
-.heart{font-size:25px;color:#e69ab8}
-.envelope{font-size:90px;margin:15px}
-
-input{
-padding:13px;
-border:2px solid #e8b6ca;
-border-radius:15px;
-font-size:18px;
-text-align:center;
-width:190px;
+h2 {
+  color: #c66d91;
 }
 
-.photo{
-width:100%;
-max-width:330px;
-border-radius:18px;
-border:7px solid white;
-box-shadow:0 4px 15px #c78ba5;
+p {
+  line-height: 1.8;
+  font-size: 17px;
 }
 
-.reason{min-height:75px}
-
-#musicDock{
-display:none;
-position:fixed;
-bottom:10px;
-left:8px;
-right:8px;
-background:#fffafd;
-border:1px solid #efc3d4;
-border-radius:18px;
-padding:8px;
-z-index:1000;
-box-shadow:0 3px 15px #9b607044;
-align-items:center;
-justify-content:center;
-gap:8px;
+button {
+  border: none;
+  background: #e9a9c1;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 25px;
+  font-size: 16px;
+  margin: 9px;
+  cursor: pointer;
+  font-family: Georgia, serif;
 }
 
-#musicDock iframe{
-width:180px;
-height:102px;
-border:0;
-border-radius:10px;
-flex-shrink:0;
+button:hover {
+  background: #d786a7;
 }
 
-#musicDock button{
-margin:0;
-padding:10px 12px;
-font-size:13px;
+.card {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.85);
+  border: 2px solid #f3c5d6;
+  border-radius: 25px;
+  box-shadow: 0 5px 18px rgba(180,100,130,0.12);
 }
 
-#musicLabel{
-font-size:12px;
+.small {
+  font-size: 14px;
+  color: #a77a8d;
 }
 
-#basketball{
-background:#171b28;
-color:white;
+.bow {
+  font-size: 35px;
+  margin: 10px;
 }
 
-#basketball h1,#basketball h2{
-color:#f5a64d;
+.envelope {
+  font-size: 100px;
+  margin: 30px;
 }
 
-#basketball .card{
-background:#252c3d;
-border:2px solid #f5a64d;
-color:white;
+input {
+  padding: 13px;
+  border: 2px solid #edb7ca;
+  border-radius: 20px;
+  font-size: 17px;
+  text-align: center;
+  width: 190px;
+  outline: none;
 }
 
-#basketball button{background:#e58b35}
-#basketball p{color:#f3e7dc}
-#basketball .heart{color:#f5a64d}
+.photo {
+  width: 100%;
+  max-width: 340px;
+  border: 10px solid white;
+  border-bottom: 35px solid white;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px #d8aabd;
+  transform: rotate(-2deg);
+  margin: 20px auto;
+}
 
-#letter{text-align:left}
-#letter p{font-size:17px}
+.reason {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.music {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: rgba(255,240,245,0.96);
+  border-top: 1px solid #f2c5d5;
+  z-index: 10;
+}
+
+.music button {
+  margin: 0;
+  padding: 10px 20px;
+}
+
+/* Basketball page has its own style */
+#basketball {
+  background: #171c2a;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#basketball h1,
+#basketball h2 {
+  color: #f4a340;
+}
+
+#basketball .card {
+  background: #252e40;
+  border: 2px solid #f4a340;
+  color: white;
+}
+
+#basketball button {
+  background: #e58b27;
+  color: #171c2a;
+  font-weight: bold;
+}
+
+#basketball .small {
+  color: #d7d7d7;
+}
+
+.basketball {
+  font-size: 65px;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #b9879b;
+}
 </style>
 </head>
 
 <body>
 
-<section class="page active" id="codePage">
-<div class="card">
-<div class="heart">♡ ♡ ♡</div>
-<h1>A little something for you</h1>
-<p>Before you open this, you have to know the secret code.</p>
-<input id="codeInput" placeholder="Secret code" maxlength="12">
-<br>
-<button onclick="checkCode()">Unlock ♡</button>
-<p class="small" id="codeMessage"></p>
-</div>
+<!-- ENVELOPE -->
+<section id="intro" class="page active">
+  <div class="bow">🎀</div>
+  <div class="envelope">💌</div>
+  <h1>A little something for you</h1>
+  <p>I made something special just for you</p>
+  <button onclick="showPage('code')">Open your envelope 💗</button>
+  <p class="small">Made with love</p>
 </section>
 
-<section class="page" id="envelopePage">
-<div class="card">
-<div class="heart">♡</div>
-<h1>For you, my love</h1>
-<div class="envelope">💌</div>
-<p>I made a little something for you. I hope you like it.</p>
-<button onclick="openEnvelope()">Open your envelope ♡</button>
-</div>
+<!-- SECRET CODE -->
+<section id="code" class="page">
+  <div class="bow">🎀</div>
+  <h1>Before you come in...</h1>
+  <div class="card">
+    <p>There's a little secret code you need to know 🤭</p>
+    <input id="secretCode" type="password" placeholder="Enter the code">
+    <br>
+    <button onclick="checkCode()">Unlock 💗</button>
+    <p id="codeMessage" class="small"></p>
+  </div>
 </section>
 
-<section class="page" id="quiz">
-<div class="card">
-<h1>Let's see what you know</h1>
-<p>Who loves you more?</p>
-<button onclick="quizAnswer('wrong')">You</button>
-<button onclick="quizAnswer('right')">Me, obviously</button>
-<p id="quizAnswer"></p>
-<button onclick="showPage('loveMeter')">Next ♡</button>
-</div>
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <div class="bow">💗</div>
+  <h1>Let's see what you know</h1>
+  <div class="card">
+    <h2 id="question">Who loves who more?</h2>
+    <div id="answers"></div>
+    <p id="quizMessage"></p>
+  </div>
 </section>
 
-<section class="page" id="loveMeter">
-<div class="card">
-<h1>How much do I love you?</h1>
-<div style="font-size:55px">∞</div>
-<h2>Infinite out of 100</h2>
-<p>100 wouldn't even come close to explaining it.</p>
-<button onclick="showPage('reasons')">See why I love you ♡</button>
-</div>
+<!-- INFINITE LOVE -->
+<section id="love" class="page">
+  <div class="bow">🎀</div>
+  <h1>How much do I love you?</h1>
+  <div class="card">
+    <h2 style="font-size:45px;">Infinite ♡</h2>
+    <p>Infinite out of 100. There's honestly no number big enough.</p>
+    <button onclick="showPage('reasons')">Find out why 💗</button>
+  </div>
 </section>
 
-<section class="page" id="reasons">
-<div class="card">
-<h1>Reasons why I love you</h1>
-<p class="small">Tap for another reason.</p>
-<h2 class="reason" id="reasonText">I love the way you make me smile.</h2>
-<button onclick="nextReason()">Another reason ♡</button>
-<button onclick="showPage('matters')">Next page</button>
-</div>
+<!-- REASONS -->
+<section id="reasons" class="page">
+  <div class="bow">🌷</div>
+  <h1>Reasons why I love you</h1>
+  <div class="card">
+    <div class="reason" id="reasonText">
+      There's so many reasons, I don't even know where to start.
+    </div>
+    <button onclick="nextReason()">Another reason 💗</button>
+    <br>
+    <button onclick="showPage('matters')">Next page</button>
+  </div>
 </section>
 
-<section class="page" id="matters">
-<div class="card">
-<h1>Why you matter to me</h1>
-<p>You matter to me more than you probably realize. I care about how your day goes, how you're feeling, and everything you have going on.</p>
-<p>I want you to know that you have someone who believes in you and is proud of you. I appreciate having you in my life.</p>
-<button onclick="showPage('basketball')">One more thing ♡</button>
-</div>
+<!-- WHY HE MATTERS -->
+<section id="matters" class="page">
+  <div class="bow">🎀</div>
+  <h1>Why you matter to me</h1>
+  <div class="card">
+    <p>
+      You matter to me more than you probably realize.
+      I appreciate having you in my life, getting to talk to you,
+      laugh with you, and make memories together.
+    </p>
+    <p>
+      I hope you never feel like you aren't important to me,
+      because you really are. I care about you and I want to
+      keep growing with you.
+    </p>
+    <button onclick="showPage('basketball')">One more thing 🏀</button>
+  </div>
 </section>
 
-<section class="page" id="basketball">
-<div class="card">
-<div style="font-size:55px">🏀</div>
-<h1>For my basketball boy</h1>
-<p>I'm so proud of you and everything you're working for. I hope you keep pushing yourself and never stop believing in what you can do.</p>
-<p>I wish I could watch you play one day and cheer you on. I hope you reach every basketball dream you have because you deserve to see your hard work pay off.</p>
-<div style="font-size:35px">🏀 ⭐️ 🏀</div>
-<button onclick="showPage('picture')">Next</button>
-</div>
+<!-- BASKETBALL -->
+<section id="basketball" class="page">
+  <div class="basketball">🏀</div>
+  <h1>I'm proud of you</h1>
+  <div class="card">
+    <h2>Your basketball dreams</h2>
+    <p>
+      I hope you know how proud I am of you.
+      I know basketball means a lot to you, and I hope
+      you keep working hard and believing in yourself.
+    </p>
+    <p>
+      I wish I could watch you play one day and be there
+      cheering you on. I hope you reach every basketball
+      dream you have because you deserve to see your hard
+      work pay off.
+    </p>
+    <p>I'll always be rooting for you. 🏀</p>
+    <button onclick="showPage('picture')">Keep going ❤️</button>
+  </div>
 </section>
 
-<section class="page" id="picture">
-<div class="card">
-<h1>Us ♡</h1>
-<p>One of my favorite pictures because it's us.</p>
-<img src="photo.jpg" alt="Our picture" class="photo">
-<p class="small">A little memory I wanted to keep here.</p>
-<button onclick="showPage('letter')">Read your letter ♡</button>
-</div>
+<!-- PICTURE -->
+<section id="picture" class="page">
+  <div class="bow">🎀</div>
+  <h1>One of my favorite memories</h1>
+  <div class="card">
+    <img src="photo.jpg" class="photo" alt="Us together">
+    <p>One picture, but so many memories behind it. 💗</p>
+    <button onclick="showPage('letter')">Read your letter 💌</button>
+  </div>
 </section>
 
-<section class="page" id="letter">
-<div class="card">
-<h1>My letter to you ♡</h1>
+<!-- LETTER -->
+<section id="letter" class="page">
+  <div class="bow">💌</div>
+  <h1>A letter for you</h1>
+  <div class="card" style="text-align:left;">
+    <h2>My dear Aidyn,</h2>
 
-<p>My dear Aidyn,</p>
+    <p>
+      I wanted to make this for you because sometimes I don't
+      know how to put everything I feel into words. I just want
+      you to know how much you mean to me.
+    </p>
 
-<p>I just wanted to make something special for you so you could see how much you mean to me. I know I don't always say everything the right way, but I really do care about you.</p>
+    <p>
+      I'm really happy that I have you in my life. I love the
+      little moments we share, our conversations, the way you
+      make me laugh, and even the random things we do together.
+      I appreciate you more than you know.
+    </p>
 
-<p>I love spending time with you, talking to you, and having you in my life. Even the little things you do can make my day better.</p>
+    <p>
+      I know we're not perfect, and we might have our moments,
+      but I want us to keep learning about each other and
+      growing together. I want us to communicate, understand
+      each other, and always remember why we chose each other.
+    </p>
 
-<p>I hope you always remember that I'm proud of you, that I believe in you, and that I want to see you do good in everything you try.</p>
+    <p>
+      I hope you keep chasing your dreams, especially with
+      basketball. Never stop believing in yourself. I'll always
+      be proud of you and happy to see you succeed.
+    </p>
 
-<p>Thank you for being you and for giving me memories I get to look back on. I hope this little website makes you smile because you deserve that.</p>
+    <p>
+      Thank you for being you and for being someone I get to
+      make memories with. I love you, and I hope this little
+      website reminds you how special you are to me.
+    </p>
 
-<p>Love youuu ♡</p>
-<p>Yours, always ♡</p>
+    <p>With love,</p>
+    <h2>Yours 💗</h2>
+  </div>
 
-<button onclick="showPage('endPage')">One last thing</button>
-</div>
+  <button onclick="showPage('ending')">One last thing...</button>
 </section>
 
-<section class="page" id="endPage">
-<div class="card">
-<div style="font-size:55px">💗</div>
-<h1>That's all, papi</h1>
-<p>I hope you liked it. Just remember you're special to me and I'm always cheering you on.</p>
-<p class="heart">♡ ♡ ♡</p>
-<button onclick="showPage('codePage')">Start again</button>
-</div>
+<!-- ENDING -->
+<section id="ending" class="page">
+  <div class="bow">🎀💗🎀</div>
+  <h1>That's all, papi</h1>
+  <div class="card">
+    <p>
+      I hope you liked your little surprise.
+      Remember that I'm always rooting for you.
+    </p>
+    <h2>I love youuu 💗</h2>
+    <p class="small">5201314 ♡</p>
+    <button onclick="showPage('intro')">Read it again</button>
+  </div>
 </section>
 
-<div id="musicDock">
-<div id="musicLabel">Our song ♡</div>
-
-<iframe
-id="musicPlayer"
-title="Our song"
-src="about:blank"
-allow="autoplay; encrypted-media"
-referrerpolicy="strict-origin-when-cross-origin">
-</iframe>
-
-<button id="musicButton" onclick="toggleMusic()">Pause ♡</button>
+<!-- MUSIC BUTTON -->
+<div class="music" id="musicDock" style="display:none;">
+  <button onclick="openSong()">▶ Play our song 💗</button>
 </div>
 
 <script>
-const SECRET_CODE="5201314";
-const MUSIC_ID="ncRpDg9xGfg";
+const SONG_URL = "https://www.youtube.com/watch?v=J36z7AnhvOM";
 
-let musicStarted=false;
-let musicPlaying=false;
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-function showPage(id){
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-document.getElementById(id).classList.add("active");
+  document.getElementById(pageId).classList.add("active");
+
+  if (pageId !== "intro" && pageId !== "code") {
+    document.getElementById("musicDock").style.display = "block";
+  }
+
+  window.scrollTo(0, 0);
 }
 
-function checkCode(){
-const entered=document.getElementById("codeInput").value.trim();
+function checkCode() {
+  const entered = document.getElementById("secretCode").value;
+  const message = document.getElementById("codeMessage");
 
-if(entered===SECRET_CODE){
-document.getElementById("codeMessage").textContent="You got it ♡";
-showPage("envelopePage");
-}else{
-document.getElementById("codeMessage").textContent="That's not the code, try again 💗";
-}
-}
-
-function openEnvelope(){
-showPage("quiz");
-startMusic();
+  if (entered === "5201314") {
+    document.getElementById("musicDock").style.display = "block";
+    showPage("quiz");
+    showQuestion();
+  } else {
+    message.textContent = "Try again, you got this 🤭";
+  }
 }
 
-function startMusic(){
-if(musicStarted)return;
-
-musicStarted=true;
-musicPlaying=true;
-
-document.getElementById("musicDock").style.display="flex";
-
-document.getElementById("musicPlayer").src=
-"https://www.youtube.com/embed/"+MUSIC_ID+
-"?autoplay=1&playsinline=1&controls=1&enablejsapi=1";
-
-document.getElementById("musicButton").textContent="Pause ♡";
-}
-
-function toggleMusic(){
-const player=document.getElementById("musicPlayer");
-
-if(!musicStarted){
-startMusic();
-return;
-}
-
-const command=musicPlaying?"pauseVideo":"playVideo";
-
-player.contentWindow.postMessage(
-JSON.stringify({
-event:"command",
-func:command,
-args:[]
-}),
-"*"
-);
-
-musicPlaying=!musicPlaying;
-
-document.getElementById("musicButton").textContent=
-musicPlaying?"Pause ♡":"Play ♡";
-}
-
-function quizAnswer(answer){
-const result=document.getElementById("quizAnswer");
-
-if(answer==="right"){
-result.textContent="Exactlyyy. You got that right 💗";
-}else{
-result.textContent="Nice try, but it's meee 😂";
-}
-}
-
-const reasons=[
-"I love the way you make me smile.",
-"I love your laugh.",
-"I love how cute you are.",
-"I love spending time with you.",
-"I love seeing you happy.",
-"I love how hard you work for your goals.",
-"I love being able to call you mine.",
-"I love all the little things about you."
+const questions = [
+  {
+    question: "Who loves who more?",
+    answers: ["You do", "I do", "We love each other equally"],
+    correct: 2,
+    message: "Okay fine, we both do 💗"
+  },
+  {
+    question: "What's my favorite thing about you?",
+    answers: ["Your smile", "Your personality", "Everything about you"],
+    correct: 2,
+    message: "Exactlyyy 🤭"
+  },
+  {
+    question: "What will I always do?",
+    answers: ["Support you", "Cheer you on", "Both"],
+    correct: 2,
+    message: "Always rooting for you 🏀💗"
+  }
 ];
 
-let reasonIndex=0;
+let questionIndex = 0;
 
-function nextReason(){
-reasonIndex=(reasonIndex+1)%reasons.length;
-document.getElementById("reasonText").textContent=
-reasons[reasonIndex];
+function showQuestion() {
+  const q = questions[questionIndex];
+  document.getElementById("question").textContent = q.question;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.onclick = () => answerQuestion(index);
+    answers.appendChild(button);
+  });
+
+  document.getElementById("quizMessage").textContent = "";
+}
+
+function answerQuestion(index) {
+  const q = questions[questionIndex];
+
+  if (index === q.correct) {
+    document.getElementById("quizMessage").textContent = q.message;
+  } else {
+    document.getElementById("quizMessage").textContent =
+      "Wrong answer, try again 😂";
+    return;
+  }
+
+  setTimeout(() => {
+    questionIndex++;
+
+    if (questionIndex < questions.length) {
+      showQuestion();
+    } else {
+      showPage("love");
+    }
+  }, 1000);
+}
+
+const reasons = [
+  "I love the way you make me smile.",
+  "I love your laugh.",
+  "I love spending time with you.",
+  "I love how cute you are.",
+  "I love getting to know you more every day.",
+  "I love the little moments we share.",
+  "I love how you can make an ordinary day better.",
+  "I love being able to call you mine.",
+  "I love supporting you and seeing you chase your dreams.",
+  "I love you simply because you're you. 💗"
+];
+
+let reasonIndex = 0;
+
+function nextReason() {
+  document.getElementById("reasonText").textContent =
+    reasons[reasonIndex];
+
+  reasonIndex = (reasonIndex + 1) % reasons.length;
+}
+
+function openSong() {
+  window.open(SONG_URL, "_blank");
 }
 </script>
 
