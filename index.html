@@ -3,229 +3,239 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Letter For You ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ♡</title>
 <style>
-body {
-  margin:0;
-  background:#fff7fa;
-  color:#765563;
-  font-family:Georgia,serif;
-  text-align:center;
-}
-section {
-  max-width:600px;
-  margin:35px auto;
-  padding:30px 20px;
-  background:white;
-  border:1px solid #f2dce5;
-  border-radius:22px;
-  box-shadow:0 5px 25px #e9cbd733;
-}
-h1 {color:#bd8299;font-weight:normal}
-p {line-height:1.8}
-button {
-  background:#d9a4b7;
-  color:white;
-  border:0;
-  padding:13px 22px;
-  border-radius:25px;
-  margin:7px;
-  cursor:pointer;
-  font-size:15px;
-}
-input {
-  padding:12px;
-  border:1px solid #e8cbd6;
-  border-radius:12px;
-  margin:10px;
-}
-.hidden {display:none}
-.envelope {font-size:90px}
-.answers {display:flex;flex-wrap:wrap;justify-content:center}
-.photos {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.photos img {
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  border-radius:15px;
-}
-.letter {
-  text-align:left;
-  line-height:2;
-  background:#fff8fa;
-  padding:20px;
-  border-radius:15px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#fff0f5;color:#704b58;text-align:center}
+.page{display:none;min-height:100vh;padding:35px 20px 55px;position:relative}
+.page.active{display:block}
+.card{max-width:520px;margin:25px auto;background:#fffafa;border:2px solid #f3b8cc;border-radius:25px;padding:28px 22px;box-shadow:0 5px 18px #e8b6c755}
+h1{color:#c66e91;font-size:30px}
+h2{color:#c66e91}
+p{font-size:17px;line-height:1.7}
+button{border:0;border-radius:25px;background:#e99bb8;color:white;padding:13px 23px;font-size:16px;margin:9px;cursor:pointer}
+button:hover{background:#ce7799}
+.small{font-size:13px;color:#a77d8c}
+.decor{font-size:25px;margin:10px}
+.photo{width:100%;max-width:340px;border-radius:18px;border:6px solid white;box-shadow:0 3px 12px #d9a7b7}
+.reason{font-size:20px;min-height:75px;padding:15px}
+input{padding:13px;border:2px solid #edb4c9;border-radius:20px;font-size:17px;text-align:center;width:80%;max-width:250px}
+.nav{margin-top:25px}
+#basketball{background:linear-gradient(140deg,#17283f,#263e5d);color:white}
+#basketball h1,#basketball h2{color:#f6c66d}
+#basketball .card{background:#f5f0e7;color:#26364c;border:3px solid #d9a54e}
+#basketball button{background:#d69b37;color:#17283f}
+#basketball .small{color:#526078}
+#basketball p{color:#26364c}
+#basketball .decor{color:#f6c66d}
+.heart{color:#e88eae}
 </style>
 </head>
 <body>
 
-<section id="home">
-  <p>♡ A LITTLE SOMETHING FOR YOU ♡</p>
-  <div class="envelope">💌</div>
-  <h1>You have a letter waiting...</h1>
-  <p>Someone made something special just for you.</p>
-  <button onclick="show('password')">Open your envelope ♡</button>
+<!-- MUSIC: Add your song's YouTube video ID in the MUSIC_ID spot below. -->
+
+<section class="page active" id="welcome">
+<div class="decor">🎀 ♡ 🎀</div>
+<div class="card">
+<div class="decor"> 💗 </div>
+<h1>For My Favorite Person</h1>
+<p>I made something for youuu</p>
+<p>Before you open it, I have a little question...</p>
+<h2>What's our secret code?</h2>
+<input id="code" placeholder="Enter the code">
+<br>
+<button onclick="checkCode()">Unlock ♡</button>
+<p class="small" id="codeMessage"></p>
+</div>
 </section>
 
-<section id="password" class="hidden">
-  <h1>A little secret first...</h1>
-  <p>Enter our secret code to continue.</p>
-  <input id="code" type="password" placeholder="Enter secret code">
-  <p id="error"></p>
-  <button onclick="unlock()">Unlock ♡</button>
+<section class="page" id="envelope">
+<div class="decor">🎀 💌 🎀</div>
+<div class="card">
+<h1>You got a letter!</h1>
+<p>I hope this makes you smile</p>
+<div style="font-size:65px">💌</div>
+<button onclick="startMusic();showPage('quiz')">Open your envelope ♡</button>
+</div>
 </section>
 
-<section id="quiz" class="hidden">
-  <p>♡ BEFORE YOUR LETTER ♡</p>
-  <h1>A few questions...</h1>
-  <h3 id="question"></h3>
-  <div class="answers" id="answers"></div>
-  <p id="progress"></p>
+<section class="page" id="quiz">
+<div class="decor">♡ 🎀 ♡</div>
+<div class="card">
+<h1>A little relationship quiz</h1>
+<p>Just for funnn</p>
+<h2 id="question">Who's the cutest person ever?</h2>
+<div id="answers"></div>
+<p id="quizMessage"></p>
+<button onclick="nextQuestion()">Next question ♡</button>
+</div>
 </section>
 
-<section id="pictures" class="hidden">
-  <h1>Our little memories ♡</h1>
-  <p>Some of my favorite moments are the ones I've shared with you.</p>
-  <div class="photos">
-    <img src="photo1.jpg" alt="Our first picture">
-    <img src="photo2.jpg" alt="A favorite memory">
-    <img src="photo3.jpg" alt="Us together">
-    <img src="photo4.jpg" alt="Another memory">
-  </div>
-  <p>Every picture has a memory I never want to forget.</p>
-  <button onclick="show('letter')">Read your letter 💌</button>
+<section class="page" id="love">
+<div class="decor">🌷 🎀 🌷</div>
+<div class="card">
+<h1>How much do I love you?</h1>
+<div style="font-size:55px;color:#d77c9e">∞</div>
+<h2>Infinite out of 100</h2>
+<p>And I still don't think that's enough</p>
+<button onclick="showPage('reasons')">Press to see why ♡</button>
+</div>
 </section>
 
-<section id="letter" class="hidden">
-  <p>♡ TO MY FAVORITE PERSON ♡</p>
-  <h1>To my papi...</h1>
-  <div class="letter">
-    I just want you to know how much I love and appreciate you. I'm so happy I get to have you in my life and make memories with you.
-
-    I love your smile, your laugh, your personality and all the little things you do. Even the simplest moments with you mean so much to me.
-
-    I know neither of us is perfect, but I want us to keep learning about each other, communicating and growing together. I want us to keep making memories and enjoying every little moment.
-
-    Thank you for making me happy and for being someone so special to me. I hope you never forget how much you mean to me.
-
-    I love you so much, papi. ♡
-  </div>
-  <button onclick="show('reasons')">Keep reading ♡</button>
+<section class="page" id="reasons">
+<div class="decor">🎀 ♡ 🎀</div>
+<div class="card">
+<h1>Reasons why I love you</h1>
+<p>Here's just a few of them...</p>
+<div class="reason" id="reason">The way you make me smile without even trying</div>
+<button onclick="newReason()">Another reason ♡</button>
+<button onclick="showPage('matters')">Keep going</button>
+</div>
 </section>
 
-<section id="reasons" class="hidden">
-  <h1>Reasons why I love you ♡</h1>
-  <div class="letter">
-    ♡ Your smile makes my day.
-
-    ♡ I love hearing your laugh.
-
-    ♡ I love your personality.
-
-    ♡ You make ordinary moments special.
-
-    ♡ I love the memories we make.
-
-    ♡ I love spending time with you.
-
-    ♡ I love all the little things that make you YOU.
-
-    ♡ I love that I get to call you mine.
-  </div>
-  <h1>And that's not even all of them...</h1>
-  <p>I could write a million reasons and still have more to say.</p>
-  <div class="envelope">💕</div>
-  <h1>I love you, papi.</h1>
-  <p>Forever grateful for our little story. ♡</p>
-  <button onclick="show('music')">One last surprise 🎶</button>
+<section class="page" id="matters">
+<div class="decor">🌸  🌸</div>
+<div class="card">
+<h1>Why you matter to me</h1>
+<p>You mean so much to me and I hope you know that. I appreciate having you in my life and all the little things you do. Even on regular days, you make things better just by being you.</p>
+<p>I'm really glad I get to make memories with you.</p>
+<button onclick="showPage('photoPage')">One of my favorite memories ♡</button>
+</div>
 </section>
 
-<section id="music" class="hidden">
-  <h1>A song for you ♡</h1>
-  <p>Letter Home — Childish Gambino</p>
-  <iframe
-    width="100%"
-    height="100"
-    src="https://www.youtube-nocookie.com/embed/N7PM9WflXtY"
-    title="Letter Home by Childish Gambino"
-    allow="encrypted-media; picture-in-picture"
-    style="border:0;border-radius:12px">
-  </iframe>
-  <p>Press play and enjoy your little surprise. ♡</p>
+<section class="page" id="photoPage">
+<div class="decor">🎀 📸 🎀</div>
+<div class="card">
+<h1>Us ♡</h1>
+<p>One of my favorite pictures</p>
+<img src="photo.jpg" class="photo" alt="A picture of us">
+<p>I love having memories with you</p>
+<button onclick="showPage('basketball')">Next ♡</button>
+</div>
 </section>
+
+<section class="page" id="basketball">
+<div class="decor">🏀 ⭐ 🏀</div>
+<div class="card">
+<h1>Your biggest supporter</h1>
+<div style="font-size:65px">🏀</div>
+<p>I just want you to know how proud I am of you. I love seeing you work toward something you care about, and I hope you never stop chasing your basketball dreams.</p>
+<p>I wish I could watch you play one day and cheer you on. Whether it's school basketball or AAU in the summer, I'll always be rooting for you.</p>
+<p>Keep working hard. I believe in you!!</p>
+<button onclick="showPage('letter')">One last thing 💌</button>
+</div>
+</section>
+
+<section class="page" id="letter">
+<div class="decor">🎀 💗 🎀</div>
+<div class="card">
+<h1>A little letter for you</h1>
+<p>I'm really happy to have you in my life. I love all the little things about you, even the things you probably don't notice. I hope you know how much I appreciate you and how much you mean to me.</p>
+<p>I don't need everything to be perfect. I just want us to keep learning about each other, making memories, laughing together, and enjoying what we have.</p>
+<p>Thank you for being you. I love youuu ♡</p>
+<div class="decor">🐶 💗 🎀</div>
+<h2>The end... for now ♡</h2>
+<button onclick="showPage('welcome')">Read it again</button>
+</div>
+</section>
+
+<div style="position:fixed;bottom:8px;right:8px;z-index:10">
+<button onclick="toggleMusic()" style="font-size:12px;padding:9px 13px">♫ Music: Play/Pause</button>
+</div>
 
 <script>
-function show(id) {
-  document.querySelectorAll("body > section")
-    .forEach(s => s.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo(0,0);
+const pages=["welcome","envelope","quiz","love","reasons","matters","photoPage","basketball","letter"];
+function showPage(id){
+pages.forEach(p=>document.getElementById(p).classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
-
-function unlock() {
-  if(document.getElementById("code").value === "5201314") {
-    show("quiz");
-    renderQuestion();
-  } else {
-    document.getElementById("error").textContent =
-      "Wrong code! Try again ♡";
-  }
+function checkCode(){
+if(document.getElementById("code").value.trim()==="5201314"){
+document.getElementById("codeMessage").textContent="You got it!! 💗";
+showPage("envelope");
+}else{
+document.getElementById("codeMessage").textContent="Try againnn ♡";
 }
-
-const questions = [
-  {
-    q:"Who is the cuter one? 😂",
-    a:["You, obviously","Me, obviously","Both of us ♡"]
-  },
-  {
-    q:"Would you choose me again?",
-    a:["Always","Of course","Every single time"]
-  },
-  {
-    q:"Who is more annoying?",
-    a:["You 😂","Me 😂","We're equally annoying"]
-  },
-  {
-    q:"Do you know how much I love you?",
-    a:["Yes ♡","Not enough, tell me again","More than you know"]
-  }
+}
+const questions=[
+{q:"Who's the cutest person ever?",a:["You obviously","Me obviously","Both of us"],good:0},
+{q:"What's my favorite thing about us?",a:["Our memories","Our laughs","All of it"],good:2},
+{q:"Who's always going to cheer you on?",a:["Your biggest fan","A random person","Nobody"],good:0},
+{q:"How much do I love you?",a:["A little","A lot","Infinite"],good:2}
 ];
+let q=0;
+function loadQuestion(){
+document.getElementById("question").textContent=questions[q].q;
+document.getElementById("quizMessage").textContent="";
+document.getElementById("answers").innerHTML="";
+questions[q].a.forEach((a,i)=>{
+let b=document.createElement("button");
+b.textContent=a;
+b.onclick=()=>document.getElementById("quizMessage").textContent=
+i===questions[q].good?"You know meee 💗":"Nice tryyy 😭💗";
+document.getElementById("answers").appendChild(b);
+});
+}
+function nextQuestion(){
+q++;
+if(q>=questions.length){showPage("love");return;}
+loadQuestion();
+}
+loadQuestion();
 
-let current = 0;
-
-function renderQuestion() {
-  document.getElementById("question").textContent =
-    questions[current].q;
-
-  document.getElementById("progress").textContent =
-    `Question ${current+1} of ${questions.length}`;
-
-  const box = document.getElementById("answers");
-  box.innerHTML = "";
-
-  questions[current].a.forEach(answer => {
-    const button = document.createElement("button");
-    button.textContent = answer;
-    button.onclick = nextQuestion;
-    box.appendChild(button);
-  });
+const reasons=[
+"The way you make me smile without even trying",
+"Your laugh",
+"How cute you are",
+"The little moments we share",
+"How proud I am of you",
+"The way you make ordinary days better",
+"Your personality",
+"How much I enjoy talking to you",
+"All the little things that make you YOU",
+"Because you're my favorite person to bother 😭"
+];
+let r=0;
+function newReason(){
+r=(r+1)%reasons.length;
+document.getElementById("reason").textContent=reasons[r];
 }
 
-function nextQuestion() {
-  current++;
-  if(current < questions.length) {
-    renderQuestion();
-  } else {
-    show("pictures");
-  }
+// Music is optional. Add a YouTube video ID to MUSIC_ID.
+const MUSIC_ID="";
+let player=null;
+let musicStarted=false;
+function startMusic(){
+if(!MUSIC_ID||musicStarted)return;
+musicStarted=true;
+player=document.createElement("iframe");
+player.width="1";
+player.height="1";
+player.style.position="fixed";
+player.style.left="-100px";
+player.allow="autoplay; encrypted-media";
+player.src="https://www.youtube-nocookie.com/embed/"+MUSIC_ID+"?autoplay=1&loop=1&playlist="+MUSIC_ID;
+document.body.appendChild(player);
+}
+function toggleMusic(){
+if(!MUSIC_ID){
+alert("Add your song's YouTube video ID to MUSIC_ID in the code first 💗");
+return;
+}
+if(!musicStarted){startMusic();return;}
+if(player){
+let src=player.src;
+if(src.includes("autoplay=1")){
+player.src=src.replace("autoplay=1","autoplay=0");
+}else{
+player.src=src.replace("autoplay=0","autoplay=1");
+}
+}
 }
 </script>
-
 </body>
 </html>
+
+
