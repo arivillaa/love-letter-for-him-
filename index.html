@@ -4,67 +4,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favorite Person ♡</title>
+<title>For Aidyn ♡</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#fff0f5;color:#75475a;text-align:center}
-.page{display:none;min-height:100vh;padding:35px 20px 125px;align-items:center;justify-content:center;flex-direction:column}
+
+body{
+margin:0;
+font-family:Georgia,serif;
+background:#fff0f5;
+color:#75475a;
+text-align:center;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:35px 20px 145px;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+
 .page.active{display:flex}
-h1{font-size:clamp(28px,7vw,42px);color:#bd7291}
+
+h1{
+font-size:clamp(28px,7vw,42px);
+color:#bd7291;
+}
+
 h2{color:#bd7291}
-p{font-size:18px;line-height:1.65;max-width:520px}
-button{background:#d995b0;color:white;border:0;border-radius:25px;padding:13px 22px;font-size:16px;margin:8px;cursor:pointer}
-button:hover{background:#bd7291}
-.card{background:#fffafd;border:2px solid #f1c7d8;border-radius:24px;padding:25px;max-width:520px;width:100%;box-shadow:0 5px 20px #d99ab533}
+
+p{
+font-size:18px;
+line-height:1.65;
+max-width:520px;
+}
+
+button{
+background:#d995b0;
+color:white;
+border:0;
+border-radius:25px;
+padding:13px 22px;
+font-size:16px;
+margin:8px;
+cursor:pointer;
+}
+
+.card{
+background:#fffafd;
+border:2px solid #f1c7d8;
+border-radius:24px;
+padding:25px;
+max-width:520px;
+width:100%;
+box-shadow:0 5px 20px #d99ab533;
+}
+
 .small{font-size:14px;color:#a87589}
-input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;text-align:center;width:190px}
-.envelope{font-size:90px;margin:15px}
 .heart{font-size:25px;color:#e69ab8}
-.photo{width:100%;max-width:330px;border-radius:18px;border:7px solid white;box-shadow:0 4px 15px #
-  #musicDock{
-  display:flex;
-  position:fixed;
-  bottom:10px;
-  left:10px;
-  right:10px;
-  background:#fffafd;
-  border:1px solid #efc3d4;
-  border-radius:18px;
-  padding:8px;
-  z-index:1000;
-  box-shadow:0 3px 15px #9b607044;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
+.envelope{font-size:90px;margin:15px}
+
+input{
+padding:13px;
+border:2px solid #e8b6ca;
+border-radius:15px;
+font-size:18px;
+text-align:center;
+width:190px;
+}
+
+.photo{
+width:100%;
+max-width:330px;
+border-radius:18px;
+border:7px solid white;
+box-shadow:0 4px 15px #c78ba5;
+}
+
+.reason{min-height:75px}
+
+#musicDock{
+display:none;
+position:fixed;
+bottom:10px;
+left:8px;
+right:8px;
+background:#fffafd;
+border:1px solid #efc3d4;
+border-radius:18px;
+padding:8px;
+z-index:1000;
+box-shadow:0 3px 15px #9b607044;
+align-items:center;
+justify-content:center;
+gap:8px;
 }
 
 #musicDock iframe{
-  width:160px;
-  height:90px;
-  border:0;
-  border-radius:10px;
-  flex-shrink:0;
+width:180px;
+height:102px;
+border:0;
+border-radius:10px;
+flex-shrink:0;
 }
 
 #musicDock button{
-  margin:0;
-  padding:10px 13px;
-  font-size:13px;
+margin:0;
+padding:10px 12px;
+font-size:13px;
 }
-#musicLabel{font-size:12px}
-.reason{min-height:75px}
-#basketball{background:#171b28;color:white}
-#basketball h1,#basketball h2{color:#f5a64d}
-#basketball .card{background:#252c3d;border:2px solid #f5a64d;color:white}
+
+#musicLabel{
+font-size:12px;
+}
+
+#basketball{
+background:#171b28;
+color:white;
+}
+
+#basketball h1,#basketball h2{
+color:#f5a64d;
+}
+
+#basketball .card{
+background:#252c3d;
+border:2px solid #f5a64d;
+color:white;
+}
+
 #basketball button{background:#e58b35}
 #basketball p{color:#f3e7dc}
-#basketball .small{color:#d9c5b5}
 #basketball .heart{color:#f5a64d}
+
 #letter{text-align:left}
 #letter p{font-size:17px}
 </style>
 </head>
+
 <body>
 
 <section class="page active" id="codePage">
@@ -113,7 +192,7 @@ input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;te
 <section class="page" id="reasons">
 <div class="card">
 <h1>Reasons why I love you</h1>
-<p class="small">Tap the button for another reason.</p>
+<p class="small">Tap for another reason.</p>
 <h2 class="reason" id="reasonText">I love the way you make me smile.</h2>
 <button onclick="nextReason()">Another reason ♡</button>
 <button onclick="showPage('matters')">Next page</button>
@@ -135,7 +214,7 @@ input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;te
 <h1>For my basketball boy</h1>
 <p>I'm so proud of you and everything you're working for. I hope you keep pushing yourself and never stop believing in what you can do.</p>
 <p>I wish I could watch you play one day and cheer you on. I hope you reach every basketball dream you have because you deserve to see your hard work pay off.</p>
-<div style="font-size:35px">🏀 🏀 🏀</div>
+<div style="font-size:35px">🏀 ⭐️ 🏀</div>
 <button onclick="showPage('picture')">Next</button>
 </div>
 </section>
@@ -153,13 +232,20 @@ input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;te
 <section class="page" id="letter">
 <div class="card">
 <h1>My letter to you ♡</h1>
-<p>My Dear Aidyn,</p>
+
+<p>My dear Aidyn,</p>
+
 <p>I just wanted to make something special for you so you could see how much you mean to me. I know I don't always say everything the right way, but I really do care about you.</p>
+
 <p>I love spending time with you, talking to you, and having you in my life. Even the little things you do can make my day better.</p>
+
 <p>I hope you always remember that I'm proud of you, that I believe in you, and that I want to see you do good in everything you try.</p>
+
 <p>Thank you for being you and for giving me memories I get to look back on. I hope this little website makes you smile because you deserve that.</p>
+
 <p>Love youuu ♡</p>
 <p>Yours, always ♡</p>
+
 <button onclick="showPage('endPage')">One last thing</button>
 </div>
 </section>
@@ -175,18 +261,17 @@ input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;te
 </section>
 
 <div id="musicDock">
-  <span>Our song ♡</span>
+<div id="musicLabel">Our song ♡</div>
 
-  <iframe
-    id="musicPlayer"
-    src="https://www.youtube.com/embed/ncRpDg9xGfg?playsinline=1&enablejsapi=1"
-    title="Our song"
-    allow="autoplay; encrypted-media"
-    width="160"
-    height="90">
-  </iframe>
+<iframe
+id="musicPlayer"
+title="Our song"
+src="about:blank"
+allow="autoplay; encrypted-media"
+referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
 
-  <button onclick="toggleMusic()">Play / Pause</button>
+<button id="musicButton" onclick="toggleMusic()">Pause ♡</button>
 </div>
 
 <script>
@@ -197,12 +282,15 @@ let musicStarted=false;
 let musicPlaying=false;
 
 function showPage(id){
-document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
 document.getElementById(id).classList.add("active");
 }
 
 function checkCode(){
 const entered=document.getElementById("codeInput").value.trim();
+
 if(entered===SECRET_CODE){
 document.getElementById("codeMessage").textContent="You got it ♡";
 showPage("envelopePage");
@@ -218,30 +306,47 @@ startMusic();
 
 function startMusic(){
 if(musicStarted)return;
+
 musicStarted=true;
 musicPlaying=true;
+
 document.getElementById("musicDock").style.display="flex";
+
 document.getElementById("musicPlayer").src=
-"https://www.youtube-nocookie.com/embed/"+MUSIC_ID+
+"https://www.youtube.com/embed/"+MUSIC_ID+
 "?autoplay=1&playsinline=1&controls=1&enablejsapi=1";
+
+document.getElementById("musicButton").textContent="Pause ♡";
 }
 
 function toggleMusic(){
 const player=document.getElementById("musicPlayer");
+
 if(!musicStarted){
 startMusic();
 return;
 }
+
 const command=musicPlaying?"pauseVideo":"playVideo";
+
 player.contentWindow.postMessage(
-JSON.stringify({event:"command",func:command,args:[]}),
+JSON.stringify({
+event:"command",
+func:command,
+args:[]
+}),
 "*"
 );
+
 musicPlaying=!musicPlaying;
+
+document.getElementById("musicButton").textContent=
+musicPlaying?"Pause ♡":"Play ♡";
 }
 
 function quizAnswer(answer){
 const result=document.getElementById("quizAnswer");
+
 if(answer==="right"){
 result.textContent="Exactlyyy. You got that right 💗";
 }else{
@@ -259,13 +364,16 @@ const reasons=[
 "I love being able to call you mine.",
 "I love all the little things about you."
 ];
+
 let reasonIndex=0;
 
 function nextReason(){
 reasonIndex=(reasonIndex+1)%reasons.length;
-document.getElementById("reasonText").textContent=reasons[reasonIndex];
+document.getElementById("reasonText").textContent=
+reasons[reasonIndex];
 }
 </script>
+
 </body>
 </html>
 
