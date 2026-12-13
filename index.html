@@ -20,10 +20,38 @@ button:hover{background:#bd7291}
 input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;text-align:center;width:190px}
 .envelope{font-size:90px;margin:15px}
 .heart{font-size:25px;color:#e69ab8}
-.photo{width:100%;max-width:330px;border-radius:18px;border:7px solid white;box-shadow:0 4px 15px #c78ba5}
-#musicDock{display:none;position:fixed;bottom:10px;left:10px;right:10px;background:#fffafd;border:1px solid #efc3d4;border-radius:18px;padding:8px;z-index:1000;box-shadow:0 3px 15px #9b607044;align-items:center;justify-content:center;gap:8px}
-#musicDock iframe{width:170px;height:96px;border:0;border-radius:10px;flex-shrink:0}
-#musicDock button{margin:0;padding:10px 13px;font-size:13px}
+.photo{width:100%;max-width:330px;border-radius:18px;border:7px solid white;box-shadow:0 4px 15px #
+  #musicDock{
+  display:flex;
+  position:fixed;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  background:#fffafd;
+  border:1px solid #efc3d4;
+  border-radius:18px;
+  padding:8px;
+  z-index:1000;
+  box-shadow:0 3px 15px #9b607044;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+#musicDock iframe{
+  width:160px;
+  height:90px;
+  border:0;
+  border-radius:10px;
+  flex-shrink:0;
+}
+
+#musicDock button{
+  margin:0;
+  padding:10px 13px;
+  font-size:13px;
+}
 #musicLabel{font-size:12px}
 .reason{min-height:75px}
 #basketball{background:#171b28;color:white}
@@ -147,16 +175,18 @@ input{padding:13px;border:2px solid #e8b6ca;border-radius:15px;font-size:18px;te
 </section>
 
 <div id="musicDock">
-  <p>Our song ♡</p>
+  <span>Our song ♡</span>
+
   <iframe
-    https://www.youtube.com/embed/ncRpDg9xGfg?playsinline=1
+    id="musicPlayer"
+    src="https://www.youtube.com/embed/ncRpDg9xGfg?playsinline=1&enablejsapi=1"
     title="Our song"
     allow="autoplay; encrypted-media"
-    width="220"
-    height="120"
-    frameborder="0"
-    allowfullscreen>
+    width="160"
+    height="90">
   </iframe>
+
+  <button onclick="toggleMusic()">Play / Pause</button>
 </div>
 
 <script>
