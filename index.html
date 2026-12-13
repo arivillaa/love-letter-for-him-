@@ -69,6 +69,7 @@ input {
 
 .decor { font-size: 27px; margin: 12px; }
 .small { font-size: 13px; color: #b77b92; }
+
 .photo {
   width: 100%;
   max-width: 330px;
@@ -78,6 +79,7 @@ input {
   transform: rotate(-2deg);
   margin: 15px auto;
 }
+
 .reason { min-height: 65px; font-size: 17px; padding: 12px; }
 .letter { text-align: left; line-height: 1.9; white-space: pre-line; }
 
@@ -85,20 +87,23 @@ input {
   background: #101c32;
   color: white;
 }
+
 #basketball .content {
   background: #192a46;
   border: 2px solid #e99a48;
   color: white;
 }
+
 #basketball h1, #basketball h2 { color: #ffb45e; }
+
 #basketball button {
   background: #e88c35;
   color: #17233b;
   font-weight: bold;
 }
+
 #basketball p { color: #f4e9dc; }
 #basketball .small { color: #f4c18e; }
-
 #letter .content { max-width: 520px; }
 
 /* Hidden YouTube player */
@@ -112,7 +117,7 @@ input {
   left: 0;
 }
 
-/* Music button */
+/* Music controls */
 .music {
   display: none;
   position: fixed;
@@ -137,6 +142,24 @@ input {
   min-width: 110px;
 }
 
+/* Final moon page */
+#moon {
+  background: linear-gradient(160deg, #fff0f5, #f6c9dc, #e8b4d1);
+}
+
+#moon .content {
+  background: rgba(255,255,255,.88);
+}
+
+.moon {
+  font-size: 75px;
+  margin: 15px;
+}
+
+#moon h1 {
+  font-size: 29px;
+}
+
 @media (max-width: 420px) {
   h1 { font-size: 24px; }
   .content { padding: 23px 16px; }
@@ -146,6 +169,7 @@ input {
 
 <body>
 
+<!-- INTRO: FIRST PAGE ONLY -->
 <section class="page active" id="intro">
   <div class="content">
     <div class="decor">🎀 💌 🎀</div>
@@ -156,6 +180,7 @@ input {
   </div>
 </section>
 
+<!-- SECRET CODE -->
 <section class="page" id="code">
   <div class="content">
     <div class="decor">🔐 💗</div>
@@ -168,6 +193,7 @@ input {
   </div>
 </section>
 
+<!-- QUIZ -->
 <section class="page" id="quiz">
   <div class="content">
     <div class="decor">💗 🌷 💗</div>
@@ -179,6 +205,7 @@ input {
   </div>
 </section>
 
+<!-- LOVE AMOUNT -->
 <section class="page" id="love">
   <div class="content">
     <div class="decor">🎀 💕 🎀</div>
@@ -189,6 +216,7 @@ input {
   </div>
 </section>
 
+<!-- REASONS -->
 <section class="page" id="reasons">
   <div class="content">
     <div class="decor">🌸 💌 🌸</div>
@@ -200,6 +228,7 @@ input {
   </div>
 </section>
 
+<!-- WHY HE MATTERS -->
 <section class="page" id="matters">
   <div class="content">
     <div class="decor">🧸 💗</div>
@@ -215,6 +244,7 @@ input {
   </div>
 </section>
 
+<!-- BASKETBALL -->
 <section class="page" id="basketball">
   <div class="content">
     <div class="decor">🏀 ⭐ 🏀</div>
@@ -234,6 +264,7 @@ input {
   </div>
 </section>
 
+<!-- PHOTO -->
 <section class="page" id="photo">
   <div class="content">
     <div class="decor">📸 💗</div>
@@ -245,6 +276,7 @@ input {
   </div>
 </section>
 
+<!-- LOVE LETTER -->
 <section class="page" id="letter">
   <div class="content">
     <div class="decor">💌 🎀 💌</div>
@@ -263,24 +295,28 @@ input {
       <strong>Love,</strong>
       Your girl 💗
     </div>
-    <button onclick="showPage('song')">One last thing 🎶</button>
+    <button onclick="showPage('moon')">One last thing 🌙</button>
   </div>
 </section>
 
-<section class="page" id="song">
+<!-- FINAL PAGE -->
+<section class="page" id="moon">
   <div class="content">
-    <div class="decor">🎧 💗 🎧</div>
-    <h1>Our song</h1>
-    <p>I wanted you to have a little song to go with everything.</p>
-    <p class="small">Use the music button at the bottom to play or pause.</p>
-    <button onclick="showPage('intro')">Start again ♡</button>
+    <div class="decor">🎀 ✨ 🎀</div>
+    <div class="moon">🌙</div>
+    <h1>I love you to the moon and back, papi</h1>
+    <p>
+      No matter how far the moon is, that's how much I'll keep loving you.
+    </p>
+    <div class="decor">♡ 💗 ⭐ 💗 ♡</div>
+    <p class="small">Always and forever, your girl.</p>
   </div>
 </section>
 
 <!-- Hidden YouTube player -->
 <div id="youtubePlayer"></div>
 
-<!-- Music controls -->
+<!-- MUSIC CONTROLS -->
 <div class="music" id="musicDock">
   <div class="music-title">🎀 Our song 💗</div>
   <button id="playButton" onclick="toggleMusic()">▶ Play</button>
@@ -349,7 +385,7 @@ function nextReason() {
   reasonIndex = (reasonIndex + 1) % reasons.length;
 }
 
-/* Load YouTube's official player API */
+/* YouTube player */
 const tag = document.createElement("script");
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
@@ -400,4 +436,3 @@ function toggleMusic() {
 
 </body>
 </html>
-
