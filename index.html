@@ -7,9 +7,7 @@
 <title>A Little Something For You 💗</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -23,31 +21,20 @@ body {
   display: none;
   min-height: 100vh;
   padding: 35px 20px 100px;
-  animation: fade 0.5s ease;
+  animation: fade .5s ease;
 }
 
-.page.active {
-  display: block;
-}
+.page.active { display: block; }
 
 @keyframes fade {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-h1 {
-  color: #c66d91;
-  font-size: 30px;
-}
+h1 { color: #c66d91; font-size: 30px; }
+h2 { color: #c66d91; }
 
-h2 {
-  color: #c66d91;
-}
-
-p {
-  line-height: 1.8;
-  font-size: 17px;
-}
+p { line-height: 1.8; font-size: 17px; }
 
 button {
   border: none;
@@ -61,34 +48,21 @@ button {
   font-family: Georgia, serif;
 }
 
-button:hover {
-  background: #d786a7;
-}
+button:hover { background: #d786a7; }
 
 .card {
   max-width: 520px;
   margin: 25px auto;
   padding: 25px;
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,.85);
   border: 2px solid #f3c5d6;
   border-radius: 25px;
-  box-shadow: 0 5px 18px rgba(180,100,130,0.12);
+  box-shadow: 0 5px 18px rgba(180,100,130,.12);
 }
 
-.small {
-  font-size: 14px;
-  color: #a77a8d;
-}
-
-.bow {
-  font-size: 35px;
-  margin: 10px;
-}
-
-.envelope {
-  font-size: 100px;
-  margin: 30px;
-}
+.small { font-size: 14px; color: #a77a8d; }
+.bow { font-size: 35px; margin: 10px; }
+.envelope { font-size: 100px; margin: 30px; }
 
 input {
   padding: 13px;
@@ -124,28 +98,21 @@ input {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 12px;
-  background: rgba(255,240,245,0.96);
+  padding: 10px;
+  background: rgba(255,240,245,.96);
   border-top: 1px solid #f2c5d5;
   z-index: 10;
 }
 
-.music button {
-  margin: 0;
-  padding: 10px 20px;
-}
+.music button { margin: 0; padding: 10px 22px; }
 
-/* Basketball page has its own style */
 #basketball {
   background: #171c2a;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-#basketball h1,
-#basketball h2 {
-  color: #f4a340;
-}
+#basketball h1, #basketball h2 { color: #f4a340; }
 
 #basketball .card {
   background: #252e40;
@@ -159,25 +126,13 @@ input {
   font-weight: bold;
 }
 
-#basketball .small {
-  color: #d7d7d7;
-}
-
-.basketball {
-  font-size: 65px;
-}
-
-footer {
-  margin-top: 30px;
-  font-size: 13px;
-  color: #b9879b;
-}
+#basketball .small { color: #d7d7d7; }
+.basketball { font-size: 65px; }
 </style>
 </head>
 
 <body>
 
-<!-- ENVELOPE -->
 <section id="intro" class="page active">
   <div class="bow">🎀</div>
   <div class="envelope">💌</div>
@@ -187,7 +142,6 @@ footer {
   <p class="small">Made with love</p>
 </section>
 
-<!-- SECRET CODE -->
 <section id="code" class="page">
   <div class="bow">🎀</div>
   <h1>Before you come in...</h1>
@@ -200,7 +154,6 @@ footer {
   </div>
 </section>
 
-<!-- QUIZ -->
 <section id="quiz" class="page">
   <div class="bow">💗</div>
   <h1>Let's see what you know</h1>
@@ -211,7 +164,6 @@ footer {
   </div>
 </section>
 
-<!-- INFINITE LOVE -->
 <section id="love" class="page">
   <div class="bow">🎀</div>
   <h1>How much do I love you?</h1>
@@ -222,7 +174,6 @@ footer {
   </div>
 </section>
 
-<!-- REASONS -->
 <section id="reasons" class="page">
   <div class="bow">🌷</div>
   <h1>Reasons why I love you</h1>
@@ -236,7 +187,6 @@ footer {
   </div>
 </section>
 
-<!-- WHY HE MATTERS -->
 <section id="matters" class="page">
   <div class="bow">🎀</div>
   <h1>Why you matter to me</h1>
@@ -255,7 +205,6 @@ footer {
   </div>
 </section>
 
-<!-- BASKETBALL -->
 <section id="basketball" class="page">
   <div class="basketball">🏀</div>
   <h1>I'm proud of you</h1>
@@ -277,7 +226,6 @@ footer {
   </div>
 </section>
 
-<!-- PICTURE -->
 <section id="picture" class="page">
   <div class="bow">🎀</div>
   <h1>One of my favorite memories</h1>
@@ -288,74 +236,117 @@ footer {
   </div>
 </section>
 
-<!-- LETTER -->
 <section id="letter" class="page">
   <div class="bow">💌</div>
   <h1>A letter for you</h1>
   <div class="card" style="text-align:left;">
     <h2>My dear Aidyn,</h2>
-
     <p>
       I wanted to make this for you because sometimes I don't
       know how to put everything I feel into words. I just want
       you to know how much you mean to me.
     </p>
-
     <p>
       I'm really happy that I have you in my life. I love the
       little moments we share, our conversations, the way you
       make me laugh, and even the random things we do together.
       I appreciate you more than you know.
     </p>
-
     <p>
       I know we're not perfect, and we might have our moments,
       but I want us to keep learning about each other and
       growing together. I want us to communicate, understand
       each other, and always remember why we chose each other.
     </p>
-
     <p>
       I hope you keep chasing your dreams, especially with
       basketball. Never stop believing in yourself. I'll always
       be proud of you and happy to see you succeed.
     </p>
-
     <p>
       Thank you for being you and for being someone I get to
       make memories with. I love you, and I hope this little
       website reminds you how special you are to me.
     </p>
-
     <p>With love,</p>
     <h2>Yours 💗</h2>
   </div>
-
   <button onclick="showPage('ending')">One last thing...</button>
 </section>
 
-<!-- ENDING -->
 <section id="ending" class="page">
   <div class="bow">🎀💗🎀</div>
   <h1>That's all, papi</h1>
   <div class="card">
-    <p>
-      I hope you liked your little surprise.
-      Remember that I'm always rooting for you.
-    </p>
+    <p>I hope you liked your little surprise.
+    Remember that I'm always rooting for you.</p>
     <h2>I love youuu 💗</h2>
     <p class="small">5201314 ♡</p>
     <button onclick="showPage('intro')">Read it again</button>
   </div>
 </section>
 
-<!-- MUSIC BUTTON -->
+<!-- Small music button -->
 <div class="music" id="musicDock" style="display:none;">
-  <button onclick="openSong()">▶ Play our song 💗</button>
+  <button id="musicButton" onclick="toggleMusic()">♫ Play our song 💗</button>
+</div>
+
+<!-- Hidden YouTube player -->
+<div style="position:fixed; width:1px; height:1px; overflow:hidden; left:-100px; bottom:0;">
+  <iframe
+    id="musicPlayer"
+    title="Our song"
+    width="1"
+    height="1"
+    src="about:blank"
+    allow="autoplay; encrypted-media"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
 </div>
 
 <script>
-const SONG_URL = "https://www.youtube.com/watch?v=J36z7AnhvOM";
+const SONG_ID = "J36z7AnhvOM";
+let playerStarted = false;
+let musicPlaying = false;
+
+function startMusic() {
+  const player = document.getElementById("musicPlayer");
+
+  if (!playerStarted) {
+    player.src =
+      "https://www.youtube.com/embed/" + SONG_ID +
+      "?autoplay=1&playsinline=1&controls=0&enablejsapi=1";
+    playerStarted = true;
+    musicPlaying = true;
+    document.getElementById("musicButton").textContent =
+      "♫ Pause our song";
+  }
+}
+
+function toggleMusic() {
+  const player = document.getElementById("musicPlayer");
+
+  if (!playerStarted) {
+    startMusic();
+    return;
+  }
+
+  const command = musicPlaying ? "pauseVideo" : "playVideo";
+
+  player.contentWindow.postMessage(
+    JSON.stringify({
+      event: "command",
+      func: command,
+      args: []
+    }),
+    "https://www.youtube.com"
+  );
+
+  musicPlaying = !musicPlaying;
+
+  document.getElementById("musicButton").textContent =
+    musicPlaying ? "♫ Pause our song" : "♫ Play our song 💗";
+}
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -377,6 +368,7 @@ function checkCode() {
 
   if (entered === "5201314") {
     document.getElementById("musicDock").style.display = "block";
+    startMusic();
     showPage("quiz");
     showQuestion();
   } else {
@@ -467,12 +459,7 @@ function nextReason() {
 
   reasonIndex = (reasonIndex + 1) % reasons.length;
 }
-
-function openSong() {
-  window.open(SONG_URL, "_blank");
-}
 </script>
 
 </body>
 </html>
-
